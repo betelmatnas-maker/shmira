@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>שיבוץ שמירה - חוות אור יעקב</title>
+<script>
+// כאן מדביקים, בין הגרשיים, את הקישור מ-Google שמסתיים ב-/exec
+var API_URL = "https://script.google.com/macros/s/AKfycbxTWVNNsLUe8wrQNaYh5iXRaPo1S0JYH8R-KuV24gpMPZAvWSyT8rPMXbYTN49HTWLp/exec";
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
+<style>
+:root{--ink:#1d2433;--soft:#596273;--line:#dcdfe3;--bg:#f3f4f2;--card:#fff;--night:#1b2440;--go:#2f6b3c;--go-d:#24552f;--bad:#a5341f;--warn:#fff3d9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 Assistant,Arial,sans-serif}
+#app{direction:rtl;text-align:right;max-width:680px;margin:0 auto;padding:0 14px 48px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d99a3a;outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 14px}
+h1{font-size:25px;font-weight:800;line-height:1.15;margin:0}
+header p{margin:2px 0 0;color:var(--soft)}
+.link{background:none;border:0;padding:10px 4px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.msg{background:var(--warn);border-radius:10px;padding:10px 14px;margin:0 0 12px;overflow-wrap:anywhere}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.panel b{display:block;margin-bottom:8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.weeknav{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.weeknav span{font-weight:700}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:18px}
+.day{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 0 8px;text-align:center;line-height:1.2;min-width:0}
+.day small{display:block;color:var(--soft);font-size:13px}
+.day strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.day i{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--go);margin-top:3px}
+.day.full i{color:var(--soft);font-weight:400}
+.day[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+.day[aria-pressed=true] small,.day[aria-pressed=true] i{color:#d5dcf0}
+h2{font-size:20px;font-weight:700;margin:0;line-height:1.3}
+.heb{color:var(--soft);margin:0 0 12px}
+.slots{list-style:none;margin:0;padding:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.slot{display:flex;align-items:stretch;min-height:96px}
+.slot+.slot .body{border-top:1px solid var(--line)}
+.time{flex:0 0 78px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-variant-numeric:tabular-nums;line-height:1.2}
+.time b{font-size:20px}.time span{font-size:13px;opacity:.9}
+.body{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 12px;flex-wrap:wrap}
+.who{flex:1 1 56px;min-width:0}.who:has(.person){flex-basis:150px}
+.person{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.person div{min-width:0;overflow-wrap:anywhere}
+.person strong{font-weight:700}
+.sub{color:var(--soft);font-size:15px}
+.sub a{color:inherit}
+.slot.blocked .body{background:repeating-linear-gradient(135deg,#f0f0ee 0 9px,#e8e8e5 9px 18px)}
+.slot.past .body{opacity:.62}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:9px 15px;font-weight:600;min-height:44px}
+.btn.go{background:var(--go);border-color:var(--go);color:#fff}
+.btn.go:hover{background:var(--go-d)}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.6;cursor:default}
+dialog{direction:rtl;text-align:right;border:0;border-radius:16px;padding:20px;width:min(440px,calc(100vw - 24px));max-height:92vh;overflow:auto;color:var(--ink);background:var(--card)}
+dialog::backdrop{background:rgba(18,24,44,.6)}
+dialog h3{margin:0 0 4px;font-size:21px}
+dialog p{margin:0 0 12px;color:var(--soft)}
+label.f{display:block;font-weight:600;margin:0 0 12px}
+label.f em{font-style:normal;font-weight:400;color:var(--soft)}
+label.f input,label.f textarea,label.f select{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #aeb4bd;border-radius:9px;background:#fff;font-weight:400;min-height:46px}
+.ltr{direction:ltr;text-align:right}
+fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:600;padding:0;margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:block;border:1px solid #aeb4bd;border-radius:9px;padding:8px 11px;font-variant-numeric:tabular-nums;direction:ltr}
+.chips input:checked+span{background:var(--night);border-color:var(--night);color:#fff}
+.chips input:focus-visible+span{outline:3px solid #d99a3a;outline-offset:2px}
+.check{display:flex;gap:9px;align-items:center;margin-bottom:14px}.check input{width:20px;height:20px}
+.err{color:var(--bad);font-weight:600;min-height:0;margin:0 0 10px}
+.err:empty{display:none}
+#toast{position:fixed;bottom:18px;right:50%;transform:translateX(50%);background:var(--night);color:#fff;border-radius:10px;padding:11px 18px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.busy{opacity:.55;pointer-events:none}
+@media(max-width:400px){.days{gap:3px}.day strong{font-size:16px}.day i{font-size:11px}.time{flex-basis:68px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div><h1>שיבוץ שמירה</h1><p>חוות אור יעקב</p></div>
+    <button class="link" id="adminBtn" data-do="admin">כניסת מנהל</button>
+  </header>
+  <main id="main"><p>טוען את הלוח…</p></main>
+  <dialog id="dlg" aria-labelledby="dlgTitle"><form id="form" novalidate></form></dialog>
+  <div id="toast" role="status"></div>
+</div>
+<script>
+(function(){
+var DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+var SHORT=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','שבת'];
+var SKY={22:'#4a3f6b',23:'#33365f',0:'#1f2850',1:'#151d3f',2:'#151d3f',3:'#263a63',4:'#5b5a78',5:'#a8653f'};
+var S={start:null,sel:null,data:null};
+var onSubmit=null;
+var $=function(id){return document.getElementById(id)};
+var store={
+  get:function(k){try{return localStorage.getItem('shmira_'+k)||''}catch(e){return ''}},
+  set:function(k,v){try{if(v)localStorage.setItem('shmira_'+k,v);else localStorage.removeItem('shmira_'+k)}catch(e){}}
+};
+var token=store.get('token');
+document.documentElement.dir='rtl';
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function pad(n){return (n<10?'0':'')+n}
+function hh(h){return pad(h%24)+':00'}
+function range(s){return hh(s.hour)+'–'+hh(s.end)}
+function noon(d){return new Date(d+'T12:00:00Z')}
+function add(d,n){var x=noon(d);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
+function wd(d){return noon(d).getUTCDay()}
+function dm(d){return Number(d.slice(8))+'/'+Number(d.slice(5,7))}
+function heb(d){
+  try{
+    var parts=new Intl.DateTimeFormat('he-u-ca-hebrew',{day:'numeric',month:'long',timeZone:'UTC'}).formatToParts(noon(d));
+    var n=0,m='';
+    parts.forEach(function(p){if(p.type==='day')n=Number(p.value);if(p.type==='month')m=p.value});
+    if(!n||!m)return '';
+    var ones=['','א','ב','ג','ד','ה','ו','ז','ח','ט'],tens=['','י','כ','ל'];
+    var t=n===15?'טו':n===16?'טז':tens[Math.floor(n/10)]+ones[n%10];
+    t=t.length>1?t.slice(0,-1)+'״'+t.slice(-1):t+'׳';
+    return 'ליל '+t+' ב'+m.replace(/^ב(?=טבת|שבט|אב$|אדר|ניסן|אייר|סיוון|תמוז|אלול|תשרי|חשוון|כסלו)/,'');
+  }catch(e){return ''}
+}
+function toast(t){var x=$('toast');x.textContent=t;x.className='on';clearTimeout(toast.t);toast.t=setTimeout(function(){x.className=''},3500)}
+function call(action,p){
+  p=p||{};p.token=token;
+  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL.trim()))return Promise.reject(new Error('עדיין לא הודבק בדף הקישור מ-Google (שורת API_URL בתחילת הקובץ).'));
+  return fetch(API_URL.trim(),{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:action,p:p})})
+    .then(function(r){return r.json()})
+    .catch(function(){throw new Error('אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.')})
+    .then(function(r){if(!r.ok)throw new Error(r.msg);return r});
+}
+function load(start){
+  $('main').classList.add('busy');
+  return call('week',{start:start||S.start}).then(function(r){
+    S.data=r;S.start=r.days[0].date;
+    if(!r.days.some(function(d){return d.date===S.sel}))S.sel=S.start;
+    if(token&&!r.admin){token='';store.set('token','')}
+    render();
+  }).catch(function(e){
+    if(S.data)toast(e.message);
+    else $('main').innerHTML='<p>'+esc(e.message)+'</p><button class="btn" data-do="reload">לנסות שוב</button>';
+  }).then(function(){$('main').classList.remove('busy')});
+}
+function day(){return S.data.days.filter(function(d){return d.date===S.sel})[0]}
+function isFree(s){return !s.past&&!s.block&&s.people.length<S.data.perShift}
+function ruleText(b,d){return b.rule==='all'?'בכל לילה':b.rule.indexOf('wd')===0?'בכל יום '+DAYS[wd(d)]:''}
+
+function render(){
+  var D=S.data,d=day(),a=D.admin,h='';
+  $('adminBtn').textContent=a?'יציאה מניהול':'כניסת מנהל';
+  if(D.message)h+='<div class="msg">'+esc(D.message)+'</div>';
+  if(a)h+='<div class="panel"><b>ניהול</b><div class="acts">'+
+    '<button class="btn" data-do="blockNight">חסימת הלילה</button>'+
+    '<button class="btn" data-do="openNight">פתיחת הלילה</button>'+
+    '<button class="btn" data-do="note">הודעה ללילה זה</button>'+
+    '<button class="btn" data-do="settings">הגדרות</button></div></div>';
+  h+='<div class="weeknav"><button class="btn" data-do="prev"'+(S.start<=D.today&&!a?' disabled':'')+'>שבוע קודם</button>'+
+    '<span>'+dm(S.start)+' עד '+dm(add(S.start,6))+'</span><button class="btn" data-do="next">שבוע הבא</button></div><div class="days">';
+  D.days.forEach(function(x){
+    var free=x.slots.filter(isFree).length;
+    h+='<button class="day'+(free?'':' full')+'" data-do="day" data-d="'+x.date+'" aria-pressed="'+(x.date===S.sel)+'"><small>'+SHORT[wd(x.date)]+
+      '</small><strong>'+dm(x.date)+'</strong><i>'+(free>1?free+' פנויות':free?'1 פנויה':'אין פנוי')+'</i></button>';
+  });
+  var n=add(S.sel,1);
+  h+='</div><h2>בין '+DAYS[wd(S.sel)]+' '+dm(S.sel)+' ל'+DAYS[wd(n)]+' '+dm(n)+'</h2><p class="heb">'+esc(heb(n))+'</p>';
+  if(d.note)h+='<div class="msg">'+esc(d.note)+'</div>';
+  h+='<ul class="slots">';
+  d.slots.forEach(function(s){
+    h+='<li class="slot'+(s.block?' blocked':'')+(s.past?' past':'')+'"><div class="time" style="background:'+(SKY[s.hour]||'#1f2850')+'"><b>'+hh(s.hour)+'</b><span>עד '+hh(s.end)+'</span></div><div class="body"><div class="who">';
+    s.people.forEach(function(p){
+      h+='<div class="person"><div><strong>'+esc(p.name)+'</strong>'+
+        (a&&p.phone?' <span class="sub"><a href="tel:'+esc(p.phone)+'" dir="ltr">'+esc(p.phone)+'</a></span>':'')+
+        '</div>'+
+        (a?'<button class="link" data-do="remove" data-id="'+p.id+'">הסרה</button>':
+          s.past?'':'<button class="link" data-do="cancel" data-id="'+p.id+'">ביטול</button>')+'</div>';
+    });
+    if(s.block){var r=[ruleText(s.block,S.sel),s.block.reason].filter(Boolean).join(' · ');
+      h+='<div><strong>חסום</strong>'+(r?'<div class="sub">'+esc(r)+'</div>':'')+'</div>'}
+    else if(s.past&&!s.people.length)h+='<span class="sub">עבר</span>';
+    else if(isFree(s)){var left=D.perShift-s.people.length;
+      h+='<span class="sub">'+(D.perShift===1?'פנוי':left===1?'מקום אחד פנוי':left+' מקומות פנויים')+'</span>'}
+    h+='</div>';
+    if(isFree(s))h+='<button class="btn go" data-do="signup" data-h="'+s.hour+'">להשתבץ</button>';
+    if(a&&!s.past)h+=s.block?'<button class="btn" data-do="unblock" data-h="'+s.hour+'">פתיחה</button>':'<button class="btn" data-do="block" data-h="'+s.hour+'">חסימה</button>';
+    h+='</div></li>';
+  });
+  $('main').innerHTML=h+'</ul>'+(a?'':'<p><button class="btn" data-do="message">הודעה למנהל</button></p>');
+}
+
+function open(title,sub,body,btn,cls,fn){
+  $('form').innerHTML='<h3 id="dlgTitle">'+esc(title)+'</h3><p>'+esc(sub)+'</p>'+body+
+    '<div class="err" role="alert"></div><div class="acts"><button class="btn '+cls+'" type="submit">'+esc(btn)+'</button><button class="btn" type="button" data-do="close">סגירה</button></div>';
+  onSubmit=fn;
+  if(!$('dlg').open)$('dlg').showModal();
+}
+function val(n){var e=$('form').elements[n];return e?e.value:''}
+function field(label,attrs,opt){return '<label class="f">'+label+(opt?' <em>(לא חובה)</em>':'')+'<input '+attrs+'></label>'}
+function chips(slots,on){
+  return '<div class="chips">'+slots.map(function(s){
+    return '<label><input type="checkbox" name="h" value="'+s.hour+'"'+(on(s)?' checked':'')+'><span>'+range(s)+'</span></label>'}).join('')+'</div>';
+}
+function picked(){return Array.prototype.map.call($('form').querySelectorAll('[name=h]:checked'),function(x){return Number(x.value)})}
+function done(text){return function(){$('dlg').close();toast(text);return load()}}
+function nightLabel(){return 'בין '+DAYS[wd(S.sel)]+' '+dm(S.sel)+' ל'+DAYS[wd(add(S.sel,1))]+' '+dm(add(S.sel,1))}
+function scopeSelect(){return '<label class="f">על איזה לילה<select name="scope"><option value="night">רק הלילה הזה</option><option value="weekday">בכל יום '+DAYS[wd(S.sel)]+' בלילה</option><option value="all">בכל לילה</option></select></label>'}
+function blockForm(hour){
+  open('חסימת משמרות',nightLabel(),'<fieldset><legend>משמרות לחסימה</legend>'+chips(day().slots,function(s){return hour===null||s.hour===hour})+'</fieldset>'+
+    scopeSelect()+field('סיבה, תוצג בלוח','name="reason" maxlength="100"',true)+
+    '<p>מי שכבר משובץ במשמרות האלה נשאר רשום. אם צריך, מסירים אותו בנפרד.</p>','לחסום','go',function(){
+      if(!picked().length)return Promise.reject(new Error('יש לבחור לפחות משמרת אחת.'));
+      return call('block',{date:S.sel,hours:picked(),scope:val('scope'),reason:val('reason')}).then(done('המשמרות נחסמו'))});
+}
+
+var acts={
+  reload:function(){load()},
+  close:function(){$('dlg').close()},
+  day:function(b){S.sel=b.getAttribute('data-d');render()},
+  prev:function(){var p=add(S.start,-7);if(!S.data.admin&&p<S.data.today)p=S.data.today;S.sel=null;load(p)},
+  next:function(){S.sel=null;load(add(S.start,7))},
+  signup:function(b){
+    var h=Number(b.getAttribute('data-h')),a=S.data.admin;
+    open('שיבוץ לשמירה',nightLabel(),
+      '<fieldset><legend>משמרות</legend>'+chips(day().slots.filter(isFree),function(s){return s.hour===h})+'</fieldset>'+
+      field('שם','name="name" maxlength="40" autocomplete="name" value="'+(a?'':esc(store.get('name')))+'"')+
+      field('טלפון','name="phone" class="ltr" type="tel" maxlength="16" autocomplete="tel" value="'+(a?'':esc(store.get('phone')))+'"',a)+
+      field('מייל, לקבלת אישור','name="email" class="ltr" type="email" maxlength="80" autocomplete="email" value="'+(a?'':esc(store.get('email')))+'"',true)+
+      '<p>השם מוצג בלוח. הטלפון גלוי רק למנהל, ומשמש גם לביטול.</p>','להשתבץ','go',function(){
+        var p={date:S.sel,hours:picked(),name:val('name'),phone:val('phone'),email:val('email')};
+        return call('signup',p).then(function(){
+          if(!a){store.set('name',p.name);store.set('phone',p.phone);store.set('email',p.email)}
+          return done('השיבוץ נקלט, תודה!')()},function(e){load();throw e});
+      });
+  },
+  message:function(){
+    open('הודעה למנהל','ההודעה נשלחת למייל של המנהל ולא מוצגת בלוח.',
+      field('שם','name="name" maxlength="40" autocomplete="name" value="'+esc(store.get('name'))+'"')+
+      field('טלפון','name="phone" class="ltr" type="tel" maxlength="16" autocomplete="tel" value="'+esc(store.get('phone'))+'"')+
+      '<label class="f">ההודעה<textarea name="text" rows="4" maxlength="1000"></textarea></label>','לשלוח','go',function(){
+        return call('message',{name:val('name'),phone:val('phone'),text:val('text')}).then(function(){$('dlg').close();toast('ההודעה נשלחה למנהל')})});
+  },
+  cancel:function(b){
+    var id=b.getAttribute('data-id');
+    open('ביטול שיבוץ','הקלידו את מספר הטלפון שאיתו נרשמתם.',field('טלפון','name="phone" class="ltr" type="tel" maxlength="16" autocomplete="tel"'),'לבטל את השיבוץ','bad',function(){
+      return call('cancel',{id:id,phone:val('phone')}).then(done('השיבוץ בוטל'))});
+  },
+  remove:function(b){
+    var id=b.getAttribute('data-id'),name='';
+    day().slots.forEach(function(s){s.people.forEach(function(p){if(p.id===id)name=p.name})});
+    open('הסרת שומר','להסיר את '+name+' מהמשמרת? המנהל יקבל על כך מייל, השומר לא.','','להסיר','bad',function(){return call('remove',{id:id}).then(done('השומר הוסר'))});
+  },
+  block:function(b){blockForm(Number(b.getAttribute('data-h')))},
+  blockNight:function(){blockForm(null)},
+  unblock:function(b){
+    var h=Number(b.getAttribute('data-h')),s=day().slots.filter(function(x){return x.hour===h})[0],r=ruleText(s.block,S.sel);
+    open('פתיחת '+range(s),r?'זו חסימה קבועה ('+r+'). הפתיחה תבטל אותה בכל הלילות שהיא חלה עליהם.':'המשמרת תיפתח להרשמה.','','לפתוח','go',function(){
+      return call('unblock',{date:S.sel,hours:[h]}).then(done('המשמרת נפתחה'))});
+  },
+  openNight:function(){
+    open('פתיחת הלילה','החסימות שהוגדרו רק ללילה הזה יבוטלו. חסימות קבועות יישארו.','','לפתוח','go',function(){
+      return call('unblock',{date:S.sel,nightOnly:true,hours:day().slots.map(function(s){return s.hour})}).then(done('הלילה נפתח'))});
+  },
+  note:function(){
+    open('הודעה ללילה זה',nightLabel(),'<label class="f">ההודעה תוצג לכולם<textarea name="text" rows="3" maxlength="300">'+esc(day().note)+'</textarea></label>','לשמור','go',function(){
+      return call('nightNote',{date:S.sel,text:val('text')}).then(done('נשמר'))});
+  },
+  settings:function(){
+    var D=S.data;
+    open('הגדרות','חל על כל הלילות.',field('עד כמה שומרים בכל משמרת','name="per" type="number" min="1" max="10" inputmode="numeric" value="'+D.perShift+'"')+
+      '<label class="f">הודעה קבועה בראש הלוח <em>(לא חובה)</em><textarea name="message" rows="3" maxlength="400">'+esc(D.message)+'</textarea></label>'+
+      '<label class="check"><input type="checkbox" name="notify"'+(D.notify?' checked':'')+'>לשלוח לי מייל על כל שיבוץ (על ביטול נשלח תמיד)</label>'+
+      '<p><a href="'+esc(D.sheetUrl)+'" target="_blank" rel="noopener">פתיחת הגיליון עם כל הנתונים</a></p>','לשמור','go',function(){
+      return call('settings',{perShift:val('per'),message:val('message'),notify:$('form').elements.notify.checked}).then(done('ההגדרות נשמרו'))});
+  },
+  admin:function(){
+    if(!S.data)return;
+    if(S.data.admin){call('logout').catch(function(){}).then(function(){token='';store.set('token','');load()});return}
+    open('כניסת מנהל','קוד כניסה חד-פעמי יישלח לג׳ימייל של המנהל.','','לשלוח קוד','go',function(){
+      return call('sendCode').then(codeForm,function(e){if(e.message.indexOf('לפני רגע')>0)return codeForm();throw e})});
+  }
+};
+function codeForm(){
+  open('הקלדת הקוד','הקוד נשלח לג׳ימייל של המנהל ותקף ל-10 דקות.',field('קוד בן 6 ספרות','name="code" class="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="8"'),'להיכנס','go',function(){
+    return call('login',{code:val('code')}).then(function(r){token=r.token;store.set('token',token);return done('נכנסת כמנהל')()})});
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-do]'):null;
+  if(b&&!b.disabled)acts[b.getAttribute('data-do')](b);
+});
+$('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!onSubmit)return;
+  var btn=$('form').querySelector('[type=submit]'),err=$('form').querySelector('.err');
+  btn.disabled=true;err.textContent='';
+  onSubmit().catch(function(x){err.textContent=x.message}).then(function(){btn.disabled=false});
+});
+load();
+}());
+</script>
+</body>
+</html>
